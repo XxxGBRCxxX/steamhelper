@@ -179,15 +179,15 @@ bin\Release\net10.0-windows\SteamHelper.exe
 
 ## 引用的资源与接口
 
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
+- [阿里 DoH 解析](https://dns.alidns.com/resolve)
+- [Cloudflare DoH 解析](https://cloudflare-dns.com/dns-query)
+- [DNSPod DoH 解析](https://doh.pub/dns-query)
+- [Steam 点数商店（登录态页面）](https://store.steampowered.com/points/shop/)
+- [Steam 网页登录（抓会话 Cookie）](https://store.steampowered.com/login/)
+- [Steam 手机应用页（扫码与令牌引导）](https://store.steampowered.com/mobile)
+- [DeepSeek 开放平台（可选 AI 接口）](https://platform.deepseek.com/api_keys)
+- [火山方舟控制台（可选 AI 接口）](https://console.volcengine.com/ark)
+- [QQ 群入口](https://qm.qq.com/q/4OQIMGYN9K)
 
 ## 关于 Vibe Coding
 
