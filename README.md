@@ -136,13 +136,19 @@ Windows 上免安装的 Steam 辅助工具，C# WPF + .NET 10 打成单文件 ex
 
 ## 直接下载
 
-成品挂在 GitHub Release（不进 Git 历史）：[SteamHelper-v9.7.2-win-x64.zip](https://github.com/XxxGBRCxxX/steamhelper/releases/latest)（65,266,201 字节 / 62.2 MB）
+本仓库自带可运行成品：
+
+```
+https://github.com/XxxGBRCxxX/steamhelper/raw/main/dist/SteamHelper-v9.7.2-win-x64.zip
+```
+
+[点此直接下载](https://github.com/XxxGBRCxxX/steamhelper/raw/main/dist/SteamHelper-v9.7.2-win-x64.zip)（65,266,201 字节 / 62.24 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
 SHA256  b24a4722b33fad3ad227968355c076981938643751a3123a53518217026a4df0
 ```
 
-免安装 zip（另有安装包 SteamHelperSetup-v9.7.2.exe，体积 109.1 MB）
+解压后双击 SteamHelper.exe；单文件构建，不需要额外装 .NET。
 
 ## 快速开始
 
