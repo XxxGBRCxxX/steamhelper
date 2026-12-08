@@ -174,6 +174,8 @@ bin\Release\net10.0-windows\SteamHelper.exe
 - [System.Management（读硬件与系统信息）](https://www.nuget.org/packages/System.Management)
 - [Steam Web API 密钥申请](https://steamcommunity.com/dev/apikey)
 - [Steam 商店（折扣、封面与详情数据来源）](https://store.steampowered.com/)
+- [lanyongjia/watt-toolkit（Watt Toolkit（Steam 社区加速与本地反代思路参考））](https://github.com/lanyongjia/watt-toolkit)
+- [XIU2/CloudflareSpeedTest（优选 IP 测速思路（网络诊断模块参考））](https://github.com/XIU2/CloudflareSpeedTest)
 
 感谢原作者的公开工作。
 
