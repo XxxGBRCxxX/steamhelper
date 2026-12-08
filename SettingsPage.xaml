@@ -1,0 +1,394 @@
+<UserControl x:Class="SteamHelper.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Stretch" Margin="0,0,4,0">
+            <TextBlock Text="设置" Style="{StaticResource TitleText}" Margin="0,4,0,14" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,14">
+                <RadioButton x:Name="TabLook" Style="{StaticResource SubTab}" Content="外观" GroupName="SettingsTab"
+                             IsChecked="True" Checked="SettingsTab_Checked" />
+                <RadioButton x:Name="TabBehavior" Style="{StaticResource SubTab}" Content="行为" GroupName="SettingsTab"
+                             Checked="SettingsTab_Checked" />
+                <RadioButton x:Name="TabSteam" Style="{StaticResource SubTab}" Content="Steam" GroupName="SettingsTab"
+                             Checked="SettingsTab_Checked" />
+                <RadioButton x:Name="TabData" Style="{StaticResource SubTab}" Content="数据与关于" GroupName="SettingsTab"
+                             Checked="SettingsTab_Checked" />
+            </StackPanel>            <Border Style="{StaticResource Card}" x:Name="CardLook">
+                <StackPanel>
+                    <TextBlock Text="外观" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="主题模式" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="ThemeCombo" Grid.Column="1" Width="180" HorizontalAlignment="Left"
+                                  SelectionChanged="Theme_Changed">
+                            <ComboBoxItem Content="跟随系统" />
+                            <ComboBoxItem Content="浅色" />
+                            <ComboBoxItem Content="深色" />
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="主题色" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <TextBox x:Name="AccentBox" Width="110" Height="34" Style="{StaticResource SearchBox}"
+                                     TextChanged="Accent_Changed" />
+                            <StackPanel x:Name="AccentPresets" Orientation="Horizontal" Margin="10,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="背景色" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <TextBox x:Name="BgBox" Width="110" Height="34" Style="{StaticResource SearchBox}"
+                                     TextChanged="Bg_Changed" />
+                            <StackPanel x:Name="BgPresets" Orientation="Horizontal" Margin="10,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="窗口透明度" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <Slider x:Name="OpacitySlider" Grid.Column="1" Width="220" Minimum="0.6" Maximum="1"
+                                SmallChange="0.02" LargeChange="0.05" ValueChanged="Opacity_Changed"
+                                VerticalAlignment="Center" />
+                        <TextBlock x:Name="OpacityText" Grid.Column="2" Style="{StaticResource CaptionText}"
+                                   Margin="12,0,0,0" VerticalAlignment="Center" MinWidth="40" />
+                    </Grid>
+
+                    <CheckBox x:Name="AcrylicCheck" Content="毛玻璃（半透明背景）" Margin="0,14,0,0"
+                              Checked="Acrylic_Changed" Unchecked="Acrylic_Changed" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardLookMore" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="外观（更多）" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+
+                    <CheckBox x:Name="AccentFollowCheck" Content="主题色跟随系统" Margin="0,12,0,0"
+                              Checked="AccentFollow_Changed" Unchecked="AccentFollow_Changed" />
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="界面字体" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="FontCombo" Grid.Column="1" Width="220" HorizontalAlignment="Left"
+                                  SelectionChanged="Font_Changed" />
+                    </Grid>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="背景不透明度" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <Slider x:Name="BgOpacitySlider" Grid.Column="1" Width="220" Minimum="0.35" Maximum="1"
+                                SmallChange="0.02" ValueChanged="BgOpacity_Changed" VerticalAlignment="Center" />
+                        <TextBlock x:Name="BgOpacityText" Grid.Column="2" Style="{StaticResource CaptionText}"
+                                   Margin="12,0,0,0" VerticalAlignment="Center" MinWidth="40" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="选择背景图片…" Click="PickBg_Click" />
+                        <Button Style="{StaticResource GhostButton}" Content="清除背景图" Margin="8,0,0,0" Click="ClearBg_Click" />
+                    </StackPanel>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="关闭窗口时" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="CloseCombo" Grid.Column="1" Width="220" HorizontalAlignment="Left"
+                                  SelectionChanged="Close_Changed">
+                            <ComboBoxItem Content="最小化到托盘" />
+                            <ComboBoxItem Content="直接退出" />
+                        </ComboBox>
+                    </Grid>
+
+                    <CheckBox x:Name="RunAsAdminCheck" Content="以管理员方式启动（每次启动会弹 UAC）" Margin="0,12,0,0"
+                              Checked="RunAsAdmin_Changed" Unchecked="RunAsAdmin_Changed" />
+                    <CheckBox x:Name="SysNotifyCheck" Content="推送系统通知（托盘气泡）" Margin="0,12,0,0"
+                              Checked="SysNotify_Changed" Unchecked="SysNotify_Changed" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardMusic" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="背景音乐" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                    <CheckBox x:Name="MusicEnableCheck" Content="启用背景音乐（本地文件）" Margin="0,12,0,0"
+                              Checked="Music_Changed" Unchecked="Music_Changed" />
+                    <ListBox x:Name="MusicList" Height="110" Margin="0,10,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="添加音乐…" Click="AddMusic_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="移除选中" Click="RemoveMusic_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="清空" Click="ClearMusic_Click" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="上一首" Click="PrevMusic_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="播放 / 暂停" Click="ToggleMusic_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="下一首" Click="NextMusic_Click" />
+                    </StackPanel>
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="音量" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <Slider x:Name="MusicVolumeSlider" Grid.Column="1" Width="160" Minimum="0" Maximum="1"
+                                SmallChange="0.05" ValueChanged="MusicVolume_Changed" VerticalAlignment="Center" />
+                        <ComboBox x:Name="MusicModeCombo" Grid.Column="3" Width="120" HorizontalAlignment="Right"
+                                  SelectionChanged="MusicMode_Changed">
+                            <ComboBoxItem Content="顺序" />
+                            <ComboBoxItem Content="随机" />
+                        </ComboBox>
+                    </Grid>
+                    <TextBlock x:Name="MusicState" Style="{StaticResource CaptionText}" Margin="0,6,0,0" Text="" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardSteamClient" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Steam 客户端" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                    <CheckBox x:Name="BlockUpdateCheck" Content="阻止 Steam 自动更新（写入 steam.cfg）" Margin="0,12,0,0"
+                              Checked="BlockUpdate_Changed" Unchecked="BlockUpdate_Changed" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="27,4,0,0"
+                               Text="会写 Steam\steam.cfg（BootStrapperInhibitAll=enable），重启 Steam 生效；原文件若存在会先备份到 %APPDATA%\SteamHelper\backup。" />
+
+                    <TextBlock Text="启动参数" Style="{StaticResource SubText}" Margin="0,14,0,0" />
+                    <TextBox x:Name="LaunchArgsBox" Height="34" Margin="0,6,0,0" Style="{StaticResource SearchBox}"
+                             Tag="例如 -cef-disable-gpu -cef-disable-sandbox" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="保存参数" Click="SaveArgs_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource PrimaryButton}" Content="用这些参数重启 Steam" Click="RestartWithArgs_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+                        <Border Style="{StaticResource Card}" x:Name="CardAi" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="AI 整理（OpenAI 兼容接口）" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimary}" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                               Text="填 DeepSeek / 豆包（火山方舟）/ 其它兼容接口的地址与 Key，自动整理里就能让 AI 直接给分类。Key 只存本机。" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="接口地址" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <TextBox x:Name="AiBaseBox" Grid.Column="1" Height="34" Style="{StaticResource SearchBox}"
+                                 Tag="https://api.deepseek.com/v1" TextChanged="Ai_Changed" />
+                    </Grid>
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="API Key" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <TextBox x:Name="AiKeyBox" Grid.Column="1" Height="34" Style="{StaticResource SearchBox}"
+                                 Tag="sk-..." TextChanged="Ai_Changed" />
+                    </Grid>
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="模型" Style="{StaticResource SubText}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="AiModelCombo" Grid.Column="1" Height="34" IsEditable="True" SelectionChanged="AiModel_Changed" />
+                        <Button Grid.Column="2" Style="{StaticResource GhostButton}" Content="获取模型" Margin="8,0,0,0" Click="AiModels_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="打开 DeepSeek 控制台" Click="OpenDeepSeek_Click" Margin="0,0,8,6" />
+                        <Button Style="{StaticResource GhostButton}" Content="打开豆包 / 火山方舟" Click="OpenDoubao_Click" Margin="0,0,8,6" />
+                    </WrapPanel>
+                    <TextBlock x:Name="AiState" Style="{StaticResource CaptionText}" Margin="0,4,0,0" Text="" />
+                </StackPanel>
+            </Border>
+<Border Style="{StaticResource Card}" x:Name="CardStartup" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="启动" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                    <CheckBox x:Name="AutoStartCheck" Content="开机自动启动 SteamHelper" Margin="0,12,0,0"
+                              Checked="AutoStart_Changed" Unchecked="AutoStart_Changed" />
+                    <TextBlock x:Name="AutoState" Style="{StaticResource CaptionText}" Margin="27,4,0,0" Text="" />
+                    <CheckBox x:Name="KeepAwakeCheck" Content="下载时默认防止息屏 / 待机" Margin="0,10,0,0"
+                              Checked="KeepAwake_Changed" Unchecked="KeepAwake_Changed" />
+                    <CheckBox x:Name="HeadlessBalanceCheck" IsChecked="True" Content="尝试用无界面浏览器读取 Steam 余额 / 点数（失败会在日志里写明原因）" Margin="0,10,0,0"
+                              Checked="HeadlessBalance_Changed" Unchecked="HeadlessBalance_Changed" />
+                    <CheckBox x:Name="AutoSyncAccountCheck" IsChecked="True" Content="每 30 分钟自动同步余额 / 点数（顺带记一条趋势）" Margin="0,8,0,0"
+                              Checked="AutoSyncAccount_Changed" Unchecked="AutoSyncAccount_Changed" />
+                    <CheckBox x:Name="HotKeysCheck" IsChecked="True" Content="启用全局热键：Ctrl+Alt+S 显示/隐藏窗口、Ctrl+Alt+R 重启 Steam、Ctrl+Alt+C 清下载缓存（重启后生效）" Margin="0,8,0,0"
+                              Checked="HotKeys_Changed" Unchecked="HotKeys_Changed" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="窗口背景特效" FontSize="12" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}" />
+                        <ComboBox x:Name="EffectCombo" Width="150" Height="30" Margin="10,0,0,0"
+                                  SelectionChanged="Effect_Changed" />
+                        <TextBlock Text="Mica / 亚克力需要 Win11，老系统会退回普通背景" FontSize="11" Margin="10,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="愿望单降价提醒阈值" FontSize="12" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}" />
+                        <ComboBox x:Name="PriceAlertCombo" Width="110" Height="30" Margin="10,0,0,0"
+                                  SelectionChanged="PriceAlert_Changed">
+                            <ComboBoxItem Content="降 20%" />
+                            <ComboBoxItem Content="降 30%" />
+                            <ComboBoxItem Content="降 50%" />
+                            <ComboBoxItem Content="降 70%" />
+                        </ComboBox>
+                        <TextBlock Text="跌破历史最低且超过这个幅度才提醒" FontSize="11" Margin="10,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 数据缓存：多久重新读一次游戏库 / 标签 -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="数据缓存" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource SubText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                               Text="游戏库、收藏夹、标签这些数据会被缓存，避免每次切页都重新扫描。间隔越短数据越新，但读盘/联网越多。" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="更新间隔" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <ComboBox x:Name="CacheIntervalCombo" Width="160" Height="34" SelectionChanged="CacheInterval_Changed">
+                            <ComboBoxItem Content="5 分钟" />
+                            <ComboBoxItem Content="15 分钟" />
+                            <ComboBoxItem Content="30 分钟（推荐）" />
+                            <ComboBoxItem Content="1 小时" />
+                            <ComboBoxItem Content="3 小时" />
+                            <ComboBoxItem Content="每次都重新读" />
+                        </ComboBox>
+                        <Button Style="{StaticResource GhostButton}" Content="立即刷新数据" Margin="12,0,0,0" Height="34" Click="RefreshData_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardApi" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Steam Web API Key" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                    <TextBlock Style="{StaticResource SubText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="现在优先用上面的网页 Cookie 取数据；这里的 Key 只在 Cookie 没配、或 Cookie 取不到时兜底。只存在本机 settings.json。" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ApiBox" Height="34" Style="{StaticResource SearchBox}" />
+                        <Button Grid.Column="1" Style="{StaticResource GhostButton}" Content="申请 / 打开页面"
+                                Margin="8,0,0,0" Click="OpenApiPage_Click" />
+                        <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="保存"
+                                Margin="8,0,0,0" Click="SaveApi_Click" />
+                    </Grid>
+                    <TextBlock x:Name="ApiState" Style="{StaticResource CaptionText}" Margin="0,8,0,0" Text="" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardCookie" Margin="0,12,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Steam 网页 Cookie" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}" />
+                        <Border CornerRadius="7" Background="#33E5534B" Padding="7,2" Margin="8,0,0,0"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="风险功能" FontSize="10.5" Foreground="#E5534B" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource SubText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="余额、Steam 点数、他人给你的评论都只有登录态才能读，Web API 不提供。填了它才能显示这三项。" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                               Text="⚠ 它等同你的登录凭证：谁拿到谁就能操作你的账号。只存本机 settings.json，别截图、别外传；用完可以点「清除」。" />
+                    <TextBox x:Name="CookieBox" Height="64" Margin="0,10,0,0" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             VerticalContentAlignment="Top" Style="{StaticResource SearchBox}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Content="登录并自动抓取" Click="OpenWebLogin_Click" />
+                        <Button Style="{StaticResource PrimaryButton}" Content="保存" Margin="8,0,0,0" Click="SaveCookie_Click" />
+                        <Button Style="{StaticResource PrimaryButton}" Content="同步数据" Margin="8,0,0,0" Click="SyncCookieData_Click" />
+                        <Button x:Name="RevealButton" Style="{StaticResource GhostButton}" Content="显示"
+                                Margin="8,0,0,0" Click="ToggleCookie_Click" />
+                    </StackPanel>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="从剪贴板读取" Click="PasteCookie_Click" Margin="0,0,8,6" />
+                        <Button Style="{StaticResource GhostButton}" Content="诊断 Cookie" Click="CookieDiag_Click" Margin="0,0,8,6" />
+                        <Button Style="{StaticResource GhostButton}" Content="清除 Cookie" Click="ClearCookie_Click" Margin="0,0,8,6" />
+                    </WrapPanel>
+                    <TextBlock x:Name="CookieState" Style="{StaticResource CaptionText}" Margin="0,8,0,0" Text="" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                               Text="怎么拿：点「登录并自动抓取」→ 在内置浏览器里登录 → 检测到登录成功后会自动抓 steamLoginSecure、关闭窗口并填好（值默认打码，点「显示」才看得到）。也可以自己在浏览器里 F12 → Cookies 复制后点「从剪贴板读取」。" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardMobile" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Steam 手机应用" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="132" Height="132" CornerRadius="10" Background="White" Padding="6">
+                            <Image x:Name="MobileQr" Stretch="Uniform" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SubText}" TextWrapping="Wrap"
+                                       Text="扫码或用下面的链接下载 Steam 手机应用（官方地址，Android / iOS 会自动分发）。" />
+                            <TextBlock x:Name="MobileLink" FontFamily="Consolas" FontSize="11.5" Margin="0,8,0,0"
+                                       Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Style="{StaticResource PrimaryButton}" Content="复制链接" Click="CopyMobile_Click" />
+                                <Button Style="{StaticResource GhostButton}" Content="在浏览器打开" Margin="8,0,0,0"
+                                        Click="OpenMobile_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" x:Name="CardData" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="数据与关于" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="打开配置目录" Click="OpenConfig_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="打开备份目录" Click="OpenBackup_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="以管理员身份重启" Click="RestartAdmin_Click" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Style="{StaticResource GhostButton}" Content="创建桌面快捷方式" Click="CreateShortcut_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource GhostButton}" Content="卸载 SteamHelper" Click="Uninstall_Click" />
+                    </StackPanel>
+                    <Button Style="{StaticResource GhostButton}" Content="清除个人数据…"
+                            HorizontalAlignment="Left" Margin="0,10,0,0" Click="Wipe_Click" />
+                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="清除后 Cookie / API Key / 统计与缓存全部消失，程序回到首次运行状态；Steam 本体不受影响。" />
+                    <TextBlock x:Name="AdminState" Style="{StaticResource CaptionText}" Margin="0,8,0,0" Text="" />
+                    <TextBlock x:Name="AboutText" Style="{StaticResource CaptionText}" Margin="0,12,0,0"
+                               Text="SteamHelper" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
