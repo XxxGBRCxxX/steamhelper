@@ -1,0 +1,9 @@
+{
+  "name": "steamhelper",
+  "version": "9.7.2",
+  "label": "v9.7.2",
+  "dist": {
+    "file": "dist/SteamHelper-v9.7.2-win-x64.zip",
+    "bytes": 65266201
+  }
+}
